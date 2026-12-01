@@ -7,9 +7,12 @@ import { join } from "node:path";
 const ENTRY =
   "I bump into furniture, get stuck under the couch, and still come back to you every single day. Low maintenance, high suction, emotionally unavailable to dust.";
 
-if (ENTRY.length < 1 || ENTRY.length > 160) {
+// Gate: entry.txt must be 1-MAX_CHARS characters, not only whitespace.
+const MAX_CHARS = 160;
+
+if (ENTRY.length < 1 || ENTRY.length > MAX_CHARS) {
   throw new Error(
-    `ENTRY must be 1–160 characters, got ${ENTRY.length}`,
+    `ENTRY must be 1–${MAX_CHARS} characters, got ${ENTRY.length}`,
   );
 }
 
